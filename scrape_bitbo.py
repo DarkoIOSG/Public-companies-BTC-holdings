@@ -5,7 +5,7 @@ import pandas as pd
 from io import StringIO
 from datetime import datetime
 from dotenv import load_dotenv
-from firecrawl import FirecrawlApp
+from firecrawl import Firecrawl
 
 # ===== Load environment =====
 load_dotenv()
@@ -70,10 +70,11 @@ def scrape_bitbo_public_btc(api_key: str) -> pd.DataFrame:
     Scrapes the 'Public Companies that Own Bitcoin' table from Bitbo,
     cleans it, and returns a DataFrame with today's scrape date (UTC).
     """
-    app = FirecrawlApp(api_key=api_key)
-    scrape_result = app.scrape_url(
+    app = Firecrawl(api_key=api_key)
+    scrape_result = app.scrape(
         "https://bitbo.io/treasuries/",
-        formats=["markdown", "html"]
+        formats=["markdown", "html"],
+        max_age=0,  # v2 may serve a cached page by default; always fetch fresh
     )
     markdown_text = scrape_result.markdown
 
